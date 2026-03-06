@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRL AI Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        .sidebar-item.active {
+            background-color: rgba(46, 134, 171, 0.1);
+            border-left: 4px solid #2E86AB;
+            color: #2E86AB;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .folder-item {
+            transition: all 0.2s ease;
+        }
+        .folder-item:hover {
+            background-color: #f1f5f9;
+        }
+        .search-ripple {
+            animation: ripple 1.5s infinite;
+        }
+        @keyframes ripple {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="bg-primary text-white p-2 rounded-lg">
+                    <i class="fa fa-building-o text-xl"></i>
+                </div>
+                <h1 class="text-xl font-bold text-primary">MRL Architects AI Platform</h1>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="relative">
+                    <input type="text" placeholder="Global Search..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                    <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <div class="flex items-center gap-2">
+                    <img src="https://picsum.photos/seed/user/40/40" alt="User Avatar" class="w-8 h-8 rounded-full">
+                    <span class="text-sm font-medium">Administrator</span>
+                    <i class="fa fa-angle-down text-gray-400"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 flex flex-col md:flex-row">
+        <!-- 左侧侧边栏 -->
+        <aside class="w-full md:w-64 bg-white shadow-sm h-[calc(100vh-64px)] sticky top-16">
+            <div class="p-4">
+                <div class="mb-6">
+                    <button class="w-full bg-primary text-white py-2 px-4 rounded-lg flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors">
+                        <i class="fa fa-plus"></i>
+                        <span>New Project</span>
+                    </button>
+                </div>
+                
+                <nav>
+                    <ul class="space-y-1">
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="dashboard">
+                                <i class="fa fa-dashboard text-gray-500"></i>
+                                <span>Dashboard</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="connectivity">
+                                <i class="fa fa-plug text-gray-500"></i>
+                                <span>System Connections</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="search">
+                                <i class="fa fa-search text-gray-500"></i>
+                                <span>AI Intelligent Search</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="folders">
+                                <i class="fa fa-folder-open text-gray-500"></i>
+                                <span>Folder Management</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="standards">
+                                <i class="fa fa-book text-gray-500"></i>
+                                <span>Standards & Regulations</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="cost">
+                                <i class="fa fa-calculator text-gray-500"></i>
+                                <span>Cost Database</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="tools">
+                                <i class="fa fa-wrench text-gray-500"></i>
+                                <span>Professional Tools</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button class="sidebar-item w-full text-left py-3 px-4 flex items-center gap-3 hover:bg-gray-50 transition-colors" data-target="settings">
+                                <i class="fa fa-cog text-gray-500"></i>
+                                <span>System Settings</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 p-6">
+            <!-- 数据概览 -->
+            <section id="dashboard" class="content-section active">
+                <div class="mb-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-gray-800">Dashboard</h2>
+                    <div class="flex gap-3">
+                        <button class="bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                            <i class="fa fa-refresh"></i>
+                            <span>Refresh Data</span>
+                        </button>
+                        <button class="bg-primary text-white py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-download"></i>
+                            <span>Export Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 数据卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-gray-500 text-sm">Connected Systems</p>
+                                <h3 class="text-3xl font-bold text-gray-800">12</h3>
+                            </div>
+                            <div class="bg-primary/10 p-3 rounded-lg">
+                                <i class="fa fa-plug text-primary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <span class="text-green-500 flex items-center">
+                                <i class="fa fa-arrow-up mr-1"></i> 2 new
+                            </span>
+                            <span class="text-gray-400 ml-2">This month</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-gray-500 text-sm">Search Queries</p>
+                                <h3 class="text-3xl font-bold text-gray-800">1,289</h3>
+                            </div>
+                            <div class="bg-secondary/10 p-3 rounded-lg">
+                                <i class="fa fa-search text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <span class="text-green-500 flex items-center">
+                                <i class="fa fa-arrow-up mr-1"></i> 18%
+                            </span>
+                            <span class="text-gray-400 ml-2">Vs last month</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-gray-500 text-sm">Total Files</p>
+                                <h3 class="text-3xl font-bold text-gray-800">8,745</h3>
+                            </div>
+                            <div class="bg-accent/10 p-3 rounded-lg">
+                                <i class="fa fa-file text-accent text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <span class="text-green-500 flex items-center">
+                                <i class="fa fa-arrow-up mr-1"></i> 326 new
+                            </span>
+                            <span class="text-gray-400 ml-2">This week</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <p class="text-gray-500 text-sm">Active Users</p>
+                                <h3 class="text-3xl font-bold text-gray-800">42</h3>
+                            </div>
+                            <div class="bg-danger/10 p-3 rounded-lg">
+                                <i class="fa fa-users text-danger text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-sm">
+                            <span class="text-red-500 flex items-center">
+                                <i class="fa fa-arrow-down mr-1"></i> 3 less
+                            </span>
+                            <span class="text-gray-400 ml-2">This week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表区域 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Search Trend Analysis</h3>
+                        <div class="h-80 bg-gray-50 rounded-lg flex items-center justify-center">
+                            <div class="text-center text-gray-400">
+                                <i class="fa fa-chart-line text-5xl mb-3"></i>
+                                <p>Search Trend Chart</p>
+                                <button class="mt-3 bg-gray-100 hover:bg-gray-200 py-1 px-3 rounded text-sm transition-colors">
+                                    Generate Chart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">System Connection Status</h3>
+                        <div class="h-80 overflow-y-auto">
+                            <table class="min-w-full">
+                                <thead>
+                                    <tr class="border-b border-gray-200">
+                                        <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">System Name</th>
+                                        <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Type</th>
+                                        <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Status</th>
+                                        <th class="text-left py-3 px-4 text-sm font-medium text-gray-500">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-100">
+                                        <td class="py-3 px-4 text-sm">Corporate Email System</td>
+                                        <td class="py-3 px-4 text-sm">Internal System</td>
+                                        <td class="py-3 px-4 text-sm"><span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Connected</span></td>
+                                        <td class="py-3 px-4 text-sm">
+                                            <button class="text-primary hover:text-primary/80">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100">
+                                        <td class="py-3 px-4 text-sm">CAD Design Tools</td>
+                                        <td class="py-3 px-4 text-sm">Professional Tools</td>
+                                        <td class="py-3 px-4 text-sm"><span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Connected</span></td>
+                                        <td class="py-3 px-4 text-sm">
+                                            <button class="text-primary hover:text-primary/80">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100">
+                                        <td class="py-3 px-4 text-sm">Building Regulations Library</td>
+                                        <td class="py-3 px-4 text-sm">External Resource</td>
+                                        <td class="py-3 px-4 text-sm"><span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Connected</span></td>
+                                        <td class="py-3 px-4 text-sm">
+                                            <button class="text-primary hover:text-primary/80">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-b border-gray-100">
+                                        <td class="py-3 px-4 text-sm">Cost Database</td>
+                                        <td class="py-3 px-4 text-sm">External Resource</td>
+                                        <td class="py-3 px-4 text-sm"><span class="bg-yellow-100 text-yellow-800 py-1 px-2 rounded-full text-xs">Syncing</span></td>
+                                        <td class="py-3 px-4 text-sm">
+                                            <button class="text-primary hover:text-primary/80">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 text-sm">Global Building Standards</td>
+                                        <td class="py-3 px-4 text-sm">External Resource</td>
+                                        <td class="py-3 px-4 text-sm"><span class="bg-red-100 text-red-800 py-1 px-2 rounded-full text-xs">Disconnected</span></td>
+                                        <td class="py-3 px-4 text-sm">
+                                            <button class="text-primary hover:text-primary/80">Connect</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 系统连接 -->
+            <section id="connectivity" class="content-section">
+                <div class="mb-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-gray-800">System Connections</h2>
+                    <button class="bg-primary text-white py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-primary/90 transition-colors">
+                        <i class="fa fa-plus"></i>
+                        <span>Add Connection</span>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                    <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                        <h3 class="font-semibold text-gray-800">Connection Management</h3>
+                        <div class="flex gap-3">
+                            <div class="relative">
+                                <input type="text" placeholder="Search systems..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm">
+                                <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                            <select class="border border-gray-200 rounded-lg py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                <option>All Types</option>
+                                <option>Internal Systems</option>
+                                <option>Professional Tools</option>
+                                <option>External Resources</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- 连接卡片 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-blue-100 p-2 rounded-lg">
+                                            <i class="fa fa-envelope text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Corporate Email System</h4>
+                                            <p class="text-xs text-gray-500">Internal System</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Connected</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Last Sync: 2024-05-20 14:30
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-refresh"></i>
+                                        <span>Sync</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-cog"></i>
+                                        <span>Configure</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-trash text-red-500"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-purple-100 p-2 rounded-lg">
+                                            <i class="fa fa-drafting-compass text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">CAD Design Tools</h4>
+                                            <p class="text-xs text-gray-500">Professional Tools</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Connected</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Last Sync: 2024-05-20 10:15
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-refresh"></i>
+                                        <span>Sync</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-cog"></i>
+                                        <span>Configure</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-trash text-red-500"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-amber-100 p-2 rounded-lg">
+                                            <i class="fa fa-book text-amber-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Building Regulations Library</h4>
+                                            <p class="text-xs text-gray-500">External Resource</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Connected</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Last Sync: 2024-05-19 08:00
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-refresh"></i>
+                                        <span>Sync</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-cog"></i>
+                                        <span>Configure</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-trash text-red-500"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-rose-100 p-2 rounded-lg">
+                                            <i class="fa fa-calculator text-rose-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Cost Database</h4>
+                                            <p class="text-xs text-gray-500">External Resource</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-yellow-100 text-yellow-800 py-1 px-2 rounded-full text-xs">Syncing</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Progress: 65% - Estimated 10 mins remaining
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors opacity-50 cursor-not-allowed">
+                                        <i class="fa fa-refresh"></i>
+                                        <span>Sync</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-cog"></i>
+                                        <span>Configure</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-trash text-red-500"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-indigo-100 p-2 rounded-lg">
+                                            <i class="fa fa-globe text-indigo-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Global Building Standards</h4>
+                                            <p class="text-xs text-gray-500">External Resource</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-red-100 text-red-800 py-1 px-2 rounded-full text-xs">Disconnected</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Professional subscription required
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-primary text-white py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-plug"></i>
+                                        <span>Connect</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors opacity-50 cursor-not-allowed">
+                                        <i class="fa fa-cog"></i>
+                                        <span>Configure</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors opacity-50 cursor-not-allowed">
+                                        <i class="fa fa-trash text-red-500"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 flex flex-col items-center justify-center h-40 hover:border-primary transition-colors">
+                                <i class="fa fa-plus-circle text-gray-400 text-2xl mb-2 hover:text-primary"></i>
+                                <p class="text-gray-500 text-sm text-center">Add New System Connection</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 连接配置 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-4 border-b border-gray-100">
+                        <h3 class="font-semibold text-gray-800">Connection Settings</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Auto Sync Frequency</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option>Hourly</option>
+                                    <option selected>Daily</option>
+                                    <option>Weekly</option>
+                                    <option>Monthly</option>
+                                    <option>Manual Only</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sync Time</label>
+                                <input type="time" class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50" value="02:00">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Data Retention Policy</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option>Retain All Data</option>
+                                    <option>Retain 1 Year</option>
+                                    <option selected>Retain 6 Months</option>
+                                    <option>Retain 3 Months</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Sync Retry Attempts</label>
+                                <input type="number" class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50" value="3" min="1" max="10">
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <h4 class="font-medium text-gray-800 mb-3">Advanced Settings</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="encrypt" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="encrypt" class="ml-2 block text-sm text-gray-700">Encrypt Transmitted Data</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="compress" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="compress" class="ml-2 block text-sm text-gray-700">Compress Synced Data</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="notify" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="notify" class="ml-2 block text-sm text-gray-700">Sync Completion Notifications</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="log" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="log" class="ml-2 block text-sm text-gray-700">Log Sync Activity</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button class="bg-gray-100 hover:bg-gray-200 py-2 px-6 rounded-lg mr-3 transition-colors">Cancel</button>
+                            <button class="bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition-colors">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI智能搜索 -->
+            <section id="search" class="content-section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">AI Intelligent Search</h2>
+                    
+                    <!-- 搜索框 -->
+                    <div class="relative">
+                        <input type="text" placeholder="Search architectural terms and standards..." class="w-full pl-12 pr-40 py-4 rounded-xl border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-lg">
+                        <i class="fa fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 text-xl"></i>
+                        
+                        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                            <div class="relative group">
+                                <button class="bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg flex items-center gap-1 transition-colors">
+                                    <i class="fa fa-sliders"></i>
+                                    <span>Filters</span>
+                                </button>
+                                <!-- 筛选下拉框 -->
+                                <div class="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 p-4 hidden group-hover:block z-10">
+                                    <h4 class="font-medium text-sm mb-3">Search Scope</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="scope1" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                            <label for="scope1" class="ml-2 block text-sm text-gray-700">Internal Documents</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="scope2" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                            <label for="scope2" class="ml-2 block text-sm text-gray-700">Building Regulations</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="scope3" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                            <label for="scope3" class="ml-2 block text-sm text-gray-700">National Databases</label>
+                                        </div>
+                                        <div class="flex items-center">
+                                            <input type="checkbox" id="scope4" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                            <label for="scope4" class="ml-2 block text-sm text-gray-700">Global Resources</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="relative group">
+                                <button class="bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg flex items-center gap-1 transition-colors">
+                                    <i class="fa fa-cog"></i>
+                                    <span>Settings</span>
+                                </button>
+                            </div>
+                            
+                            <button class="bg-primary text-white py-2 px-8 rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-2">
+                                <i class="fa fa-search"></i>
+                                <span>Search</span>
+                                <span class="absolute right-40 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-primary/30 search-ripple"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 搜索选项卡 -->
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="-mb-px flex gap-8">
+                        <button class="border-b-2 border-primary text-primary py-4 px-1 font-medium text-sm">
+                            All Results
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Documents
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Standards & Regulations
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Cost Data
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Drawings
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- 搜索结果 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                    <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                        <h3 class="font-semibold text-gray-800">Search Results (128)</h3>
+                        <div class="flex items-center gap-4">
+                            <span class="text-sm text-gray-500">Time: 0.48s</span>
+                            <select class="border border-gray-200 rounded-lg py-1 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                <option>Sort by Relevance</option>
+                                <option>Sort by Date</option>
+                                <option>Sort by Source</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="divide-y divide-gray-100">
+                        <!-- 结果项1 -->
+                        <div class="p-4 hover:bg-gray-50 transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-blue-100 p-3 rounded-lg text-blue-600">
+                                    <i class="fa fa-file-pdf-o text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 mb-1">Building Design Fire Code GB 50016-2014 (2018 Edition)</h4>
+                                    <p class="text-sm text-gray-600 mb-2 line-clamp-2">This code applies to the following new, expanded and reconstructed buildings: 1 Factories; 2 Warehouses; 3 Civil buildings; 4 Class A, B, C liquid storage tanks (areas); 5 Flammable and combustible gas storage tanks (areas); 6 Combustible material yards; 7 Urban traffic tunnels...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                                            <span>Source: Building Regulations Library</span>
+                                            <span>Updated: 2024-04-15</span>
+                                            <span>Size: 2.4MB</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button class="text-primary hover:text-primary/80 text-sm">Preview</button>
+                                            <button class="text-primary hover:text-primary/80 text-sm">Download</button>
+                                            <button class="text-gray-400 hover:text-gray-600">
+                                                <i class="fa fa-star-o"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 结果项2 -->
+                        <div class="p-4 hover:bg-gray-50 transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-green-100 p-3 rounded-lg text-green-600">
+                                    <i class="fa fa-file-excel-o text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 mb-1">Q2 2024 Construction Material Prices - Northern Ireland </h4>
+                                    <p class="text-sm text-gray-600 mb-2 line-clamp-2">Latest market prices for major construction materials including steel, cement, sand, wood, updated to May 2024, covering market quotes and price trend analysis for major cities in Northern Ireland ...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                                            <span>Source: Cost Database</span>
+                                            <span>Updated: 2024-05-10</span>
+                                            <span>Size: 1.8MB</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button class="text-primary hover:text-primary/80 text-sm">Preview</button>
+                                            <button class="text-primary hover:text-primary/80 text-sm">Download</button>
+                                            <button class="text-gray-400 hover:text-gray-600">
+                                                <i class="fa fa-star-o"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 结果项3 -->
+                        <div class="p-4 hover:bg-gray-50 transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-purple-100 p-3 rounded-lg text-purple-600">
+                                    <i class="fa fa-file-image-o text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 mb-1">Commercial Complex Fire Design Drawings - Scheme A</h4>
+                                    <p class="text-sm text-gray-600 mb-2 line-clamp-2">Fire protection design drawings for commercial complex projects, including fire water supply system, automatic sprinkler system, fire alarm system, smoke control system design drawings and calculation documents...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                                            <span>Source: CAD Design Tools</span>
+                                            <span>Updated: 2024-05-18</span>
+                                            <span>Size: 15.6MB</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button class="text-primary hover:text-primary/80 text-sm">Preview</button>
+                                            <button class="text-primary hover:text-primary/80 text-sm">Download</button>
+                                            <button class="text-yellow-500 hover:text-yellow-600">
+                                                <i class="fa fa-star"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 结果项4 -->
+                        <div class="p-4 hover:bg-gray-50 transition-colors">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-red-100 p-3 rounded-lg text-red-600">
+                                    <i class="fa fa-file-word-o text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-800 mb-1">2024 Construction Industry Trend Analysis Report</h4>
+                                    <p class="text-sm text-gray-600 mb-2 line-clamp-2">This report analyzes the development trends of the construction industry in 2024, including green buildings, intelligent construction, digital transformation, policy and regulation changes, combined with market data and case analysis...</p>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-4 text-xs text-gray-500">
+                                            <span>Source: Internal Documents</span>
+                                            <span>Updated: 2024-05-05</span>
+                                            <span>Size: 3.2MB</span>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <button class="text-primary hover:text-primary/80 text-sm">Preview</button>
+                                            <button class="text-primary hover:text-primary/80 text-sm">Download</button>
+                                            <button class="text-gray-400 hover:text-gray-600">
+                                                <i class="fa fa-star-o"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分页 -->
+                    <div class="p-4 border-t border-gray-100 flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            Showing 1-4 of 128 results
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <i class="fa fa-angle-left"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">2</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">3</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">4</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">5</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">
+                                <i class="fa fa-angle-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI搜索建议 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-4 border-b border-gray-100">
+                        <h3 class="font-semibold text-gray-800">AI Search Suggestions</h3>
+                    </div>
+                    <div class="p-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-gray-50 rounded-lg p-3 hover:bg-gray-100 transition-colors cursor-pointer">
+                                <p class="text-sm text-gray-800">Based on your search history: <span class="text-primary font-medium">2024 Fire Code Latest Revisions</span></p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 hover:bg-gray-100 transition-colors cursor-pointer">
+                                <p class="text-sm text-gray-800">You may also want to know: <span class="text-primary font-medium">Green Building Assessment Standard GB/T 50378-2019</span></p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 hover:bg-gray-100 transition-colors cursor-pointer">
+                                <p class="text-sm text-gray-800">Trending searches: <span class="text-primary font-medium">2024 Construction Material Price Trends</span></p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3 hover:bg-gray-100 transition-colors cursor-pointer">
+                                <p class="text-sm text-gray-800">Related searches: <span class="text-primary font-medium">Commercial Complex Fire Design Key Points</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文件夹管理 -->
+            <section id="folders" class="content-section">
+                <div class="mb-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-gray-800">Folder Management</h2>
+                    <div class="flex gap-3">
+                        <button class="bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                            <i class="fa fa-upload"></i>
+                            <span>Upload Files</span>
+                        </button>
+                        <button class="bg-primary text-white py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-folder"></i>
+                            <span>New Folder</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 文件夹导航 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                    <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                        <div class="flex items-center gap-3 text-sm breadcrumbs">
+                            <a href="#" class="text-primary hover:text-primary/80">Root</a>
+                            <i class="fa fa-angle-right text-gray-400 text-xs"></i>
+                            <a href="#" class="text-primary hover:text-primary/80">Structured Professional Folders</a>
+                            <i class="fa fa-angle-right text-gray-400 text-xs"></i>
+                            <span class="text-gray-600">Building Standards Related</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="relative">
+                                <input type="text" placeholder="Search files/folders..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm">
+                                <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            </div>
+                            <select class="border border-gray-200 rounded-lg py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                <option>List View</option>
+                                <option>Grid View</option>
+                            </select>
+                            <select class="border border-gray-200 rounded-lg py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                <option>Sort by Name</option>
+                                <option>Sort by Size</option>
+                                <option>Sort by Date</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 文件夹内容 -->
+                    <div class="p-4">
+                        <!-- 文件夹列表 -->
+                        <div class="mb-6">
+                            <h3 class="font-medium text-gray-800 mb-4">Folders</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                                <div class="folder-item rounded-lg border border-gray-200 p-4 flex items-center gap-3 cursor-pointer">
+                                    <div class="bg-blue-100 p-3 rounded-lg text-blue-600">
+                                        <i class="fa fa-folder text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium text-gray-800">Building Regulations</h4>
+                                        <p class="text-xs text-gray-500">12 files · Last modified: 2024-05-10</p>
+                                    </div>
+                                </div>
+                                <div class="folder-item rounded-lg border border-gray-200 p-4 flex items-center gap-3 cursor-pointer">
+                                    <div class="bg-green-100 p-3 rounded-lg text-green-600">
+                                        <i class="fa fa-folder text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium text-gray-800">Fire & DAC Regulations</h4>
+                                        <p class="text-xs text-gray-500">8 files · Last modified: 2024-05-05</p>
+                                    </div>
+                                </div>
+                                <div class="folder-item rounded-lg border border-gray-200 p-4 flex items-center gap-3 cursor-pointer">
+                                    <div class="bg-purple-100 p-3 rounded-lg text-purple-600">
+                                        <i class="fa fa-folder text-xl"></i>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-medium text-gray-800">Housing Acts and Legislation</h4>
+                                        <p class="text-xs text-gray-500">15 files · Last modified: 2024-04-28</p>
+                                    </div>
+                                </div>
+                                <div class="folder-item rounded-lg border-2 border-dashed border-gray-300 p-4 flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors">
+                                    <i class="fa fa-plus text-gray-400 text-xl mb-2"></i>
+                                    <p class="text-sm text-gray-500">New Folder</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 文件列表 -->
+                        <div>
+                            <h3 class="font-medium text-gray-800 mb-4">Files</h3>
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                            <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                                            <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Size</th>
+                                            <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modified</th>
+                                            <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Version</th>
+                                            <th class="px-4 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200">
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="bg-red-100 p-2 rounded-lg text-red-600">
+                                                        <i class="fa fa-file-pdf-o"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-sm font-medium text-gray-900">Building Design Fire Code GB50016-2014.pdf</div>
+                                                        <div class="text-xs text-gray-500">Building Regulations > Fire Regulations</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">PDF Document</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">2.4 MB</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">2024-05-10 14:30</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">v2.1</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                                <div class="flex items-center justify-end gap-2">
+                                                    <button class="text-primary hover:text-primary/80">Preview</button>
+                                                    <button class="text-primary hover:text-primary/80">Download</button>
+                                                    <button class="text-gray-400 hover:text-gray-600">
+                                                        <i class="fa fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                                                        <i class="fa fa-file-word-o"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-sm font-medium text-gray-900">Building Regulations Update 2024.docx</div>
+                                                        <div class="text-xs text-gray-500">Building Regulations > Latest Updates</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">Word Document</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">1.2 MB</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">2024-05-08 09:15</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">v1.0</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                                <div class="flex items-center justify-end gap-2">
+                                                    <button class="text-primary hover:text-primary/80">Preview</button>
+                                                    <button class="text-primary hover:text-primary/80">Download</button>
+                                                    <button class="text-gray-400 hover:text-gray-600">
+                                                        <i class="fa fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="bg-green-100 p-2 rounded-lg text-green-600">
+                                                        <i class="fa fa-file-excel-o"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-sm font-medium text-gray-900">Building Regulations Comparison 2024.xlsx</div>
+                                                        <div class="text-xs text-gray-500">Building Regulations > Reference Materials</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">Excel Spreadsheet</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">0.8 MB</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">2024-05-05 16:45</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">v1.2</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                                <div class="flex items-center justify-end gap-2">
+                                                    <button class="text-primary hover:text-primary/80">Preview</button>
+                                                    <button class="text-primary hover:text-primary/80">Download</button>
+                                                    <button class="text-gray-400 hover:text-gray-600">
+                                                        <i class="fa fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-gray-50 transition-colors">
+                                            <td class="px-4 py-4 whitespace-nowrap">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="bg-purple-100 p-2 rounded-lg text-purple-600">
+                                                        <i class="fa fa-file-image-o"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-sm font-medium text-gray-900">Building Regulations Illustrations 2024.png</div>
+                                                        <div class="text-xs text-gray-500">Building Regulations > Illustrations</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">Image File</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">3.6 MB</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">2024-04-30 11:20</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">v1.0</td>
+                                            <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                                <div class="flex items-center justify-end gap-2">
+                                                    <button class="text-primary hover:text-primary/80">Preview</button>
+                                                    <button class="text-primary hover:text-primary/80">Download</button>
+                                                    <button class="text-gray-400 hover:text-gray-600">
+                                                        <i class="fa fa-ellipsis-v"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 文件夹设置 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-4 border-b border-gray-100">
+                        <h3 class="font-semibold text-gray-800">Folder Settings</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Permission Settings</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option selected>Inherit Parent Permissions</option>
+                                    <option>Admin Only Access</option>
+                                    <option>Department Access</option>
+                                    <option>Company Wide Access</option>
+                                    <option>Custom Permissions</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Version Retention Policy</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option>Retain All Versions</option>
+                                    <option selected>Retain Last 10 Versions</option>
+                                    <option>Retain Last 5 Versions</option>
+                                    <option>Retain Last 3 Versions</option>
+                                    <option>Do Not Retain History</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">File Expiry Policy</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option selected>Never Expire</option>
+                                    <option>Expire After 1 Year</option>
+                                    <option>Expire After 6 Months</option>
+                                    <option>Expire After 3 Months</option>
+                                    <option>Custom Expiry Date</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Storage Location</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option selected>Local Storage</option>
+                                    <option>Cloud Storage</option>
+                                    <option>Hybrid Storage</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <h4 class="font-medium text-gray-800 mb-3">Advanced Options</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="versioning" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="versioning" class="ml-2 block text-sm text-gray-700">Enable File Versioning</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="audit" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="audit" class="ml-2 block text-sm text-gray-700">Enable Access Audit Logs</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="encrypt_files" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <label for="encrypt_files" class="ml-2 block text-sm text-gray-700">Encrypt Stored Files</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="auto_classify" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="auto_classify" class="ml-2 block text-sm text-gray-700">Enable AI Auto Classification</label>
+                                </div>
+                            </div>
+                            </div>
+
+                            <div class="mt-8 flex justify-end">
+                                <button class="bg-gray-100 hover:bg-gray-200 py-2 px-6 rounded-lg mr-3 transition-colors">Cancel</button>
+                                <button class="bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition-colors">Save Settings</button>
+                            </div>
+                        </div>
+                    </div>
+            </section>
+
+            <!-- 规范标准库 -->
+            <section id="standards" class="content-section">
+                <div class="mb-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-gray-800">Standards & Regulations</h2>
+                    <div class="flex gap-3">
+                        <button class="bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                            <i class="fa fa-refresh"></i>
+                            <span>Update Library</span>
+                        </button>
+                        <button class="bg-primary text-white py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-plus"></i>
+                            <span>Add Standard</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 标准分类 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                    <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                        <h3 class="font-semibold text-gray-800">Regulation Categories</h3>
+                        <div class="relative">
+                            <input type="text" placeholder="Search regulations..." class="pl-10 pr-4 py-2 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50 text-sm">
+                            <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <div class="p-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- 分类卡片 -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-blue-100 p-2 rounded-lg">
+                                            <i class="fa fa-building text-blue-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Building Regulations (UK)</h4>
+                                            <p class="text-xs text-gray-500">Approved Documents A to Y</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gray-100 text-gray-800 py-1 px-2 rounded-full text-xs">42 documents</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Latest update: 2024-04-01
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-eye"></i>
+                                        <span>View</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-download"></i>
+                                        <span>Download</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-red-100 p-2 rounded-lg">
+                                            <i class="fa fa-fire text-red-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Fire Safety Regulations</h4>
+                                            <p class="text-xs text-gray-500">Fire Safety Act 2021, BS 9999</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gray-100 text-gray-800 py-1 px-2 rounded-full text-xs">18 documents</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Latest update: 2024-03-15
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-eye"></i>
+                                        <span>View</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-download"></i>
+                                        <span>Download</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-green-100 p-2 rounded-lg">
+                                            <i class="fa fa-leaf text-green-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Sustainable Design</h4>
+                                            <p class="text-xs text-gray-500">Part L, BREEAM, LEED</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gray-100 text-gray-800 py-1 px-2 rounded-full text-xs">27 documents</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Latest update: 2024-05-01
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-eye"></i>
+                                        <span>View</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-download"></i>
+                                        <span>Download</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-purple-100 p-2 rounded-lg">
+                                            <i class="fa fa-wheelchair text-purple-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Accessibility Standards</h4>
+                                            <p class="text-xs text-gray-500">BS 8300, Equality Act 2010</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gray-100 text-gray-800 py-1 px-2 rounded-full text-xs">15 documents</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Latest update: 2024-02-28
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-eye"></i>
+                                        <span>View</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-download"></i>
+                                        <span>Download</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="bg-amber-100 p-2 rounded-lg">
+                                            <i class="fa fa-hardhat text-amber-600"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-medium text-gray-800">Health & Safety</h4>
+                                            <p class="text-xs text-gray-500">CDM 2015, HSE Guidelines</p>
+                                        </div>
+                                    </div>
+                                    <span class="bg-gray-100 text-gray-800 py-1 px-2 rounded-full text-xs">23 documents</span>
+                                </div>
+                                <div class="text-sm text-gray-600 mb-4">
+                                    Latest update: 2024-01-10
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-eye"></i>
+                                        <span>View</span>
+                                    </button>
+                                    <button class="flex-1 bg-gray-100 hover:bg-gray-200 py-1 px-2 rounded text-xs flex items-center justify-center gap-1 transition-colors">
+                                        <i class="fa fa-download"></i>
+                                        <span>Download</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 flex flex-col items-center justify-center h-40 hover:border-primary transition-colors">
+                                <i class="fa fa-plus-circle text-gray-400 text-2xl mb-2 hover:text-primary"></i>
+                                <p class="text-gray-500 text-sm text-center">Add New Regulation Category</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 最新更新 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-4 border-b border-gray-100">
+                        <h3 class="font-semibold text-gray-800">Recently Updated Standards</h3>
+                    </div>
+                    <div class="p-4">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead>
+                                    <tr>
+                                        <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Standard Reference</th>
+                                        <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Title</th>
+                                        <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Effective Date</th>
+                                        <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-4 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-primary">Approved Document L 2024</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-800">Conservation of fuel and power</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">01/06/2024</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm">
+                                            <span class="bg-yellow-100 text-yellow-800 py-1 px-2 rounded-full text-xs">Upcoming</span>
+                                        </td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <button class="text-primary hover:text-primary/80">Preview</button>
+                                                <button class="text-primary hover:text-primary/80">Download</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-primary">BS 7671:2018+A2:2022</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-800">Requirements for electrical installations</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">01/03/2022</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm">
+                                            <span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Current</span>
+                                        </td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <button class="text-primary hover:text-primary/80">Preview</button>
+                                                <button class="text-primary hover:text-primary/80">Download</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-primary">Building Safety Act 2022</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-800">Building safety and regulatory reform</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">01/04/2023</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm">
+                                            <span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Current</span>
+                                        </td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <button class="text-primary hover:text-primary/80">Preview</button>
+                                                <button class="text-primary hover:text-primary/80">Download</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-gray-50 transition-colors">
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-primary">Approved Document B 2022</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-800">Fire safety - Volume 1: Dwellings</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">01/01/2023</td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-sm">
+                                            <span class="bg-green-100 text-green-800 py-1 px-2 rounded-full text-xs">Current</span>
+                                        </td>
+                                        <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                            <div class="flex items-center justify-end gap-2">
+                                                <button class="text-primary hover:text-primary/80">Preview</button>
+                                                <button class="text-primary hover:text-primary/80">Download</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 成本数据库 -->
+            <section id="cost" class="content-section">
+                <div class="mb-6 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-gray-800">Cost Database</h2>
+                    <div class="flex gap-3">
+                        <button class="bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg flex items-center gap-2 transition-colors">
+                            <i class="fa fa-upload"></i>
+                            <span>Import Data</span>
+                        </button>
+                        <button class="bg-primary text-white py-2 px-4 rounded-lg flex items-center gap-2 hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-plus"></i>
+                            <span>Add Cost Item</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 成本数据筛选 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 p-4">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Region</label>
+                            <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                <option selected>All Regions</option>
+                                <option>London</option>
+                                <option>South East</option>
+                                <option>South West</option>
+                                <option>Midlands</option>
+                                <option>North</option>
+                                <option>Scotland</option>
+                                <option>Wales</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Cost Type</label>
+                            <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                <option selected>All Types</option>
+                                <option>Materials</option>
+                                <option>Labour</option>
+                                <option>Plant & Machinery</option>
+                                <option>Subcontractor</option>
+                                <option>Professional Fees</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Update Date</label>
+                            <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                <option selected>Latest Prices</option>
+                                <option>Q2 2024</option>
+                                <option>Q1 2024</option>
+                                <option>Q4 2023</option>
+                                <option>Historical Data</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 成本数据表格 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                    <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+                        <h3 class="font-semibold text-gray-800">Labour Costs (London - Q2 2024)</h3>
+                        <div class="flex items-center gap-2">
+                            <button class="text-sm text-primary hover:text-primary/80 flex items-center gap-1">
+                                <i class="fa fa-download"></i>
+                                <span>Export</span>
+                            </button>
+                            <button class="text-sm text-primary hover:text-primary/80 flex items-center gap-1">
+                                <i class="fa fa-share-alt"></i>
+                                <span>Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-4 overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Trade</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Grade</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Hourly Rate (£)</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Daily Rate (£)</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Weekly Rate (£)</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Change</th>
+                                    <th class="px-4 py-3 bg-gray-50 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Bricklayer</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">Skilled</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£22.50</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£180.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£900.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-center text-green-600">+3.2%</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                        <button class="text-primary hover:text-primary/80">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Carpenter & Joiner</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">Skilled</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£21.75</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£174.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£870.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-center text-green-600">+2.8%</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                        <button class="text-primary hover:text-primary/80">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Electrician</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">Skilled</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£24.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£192.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£960.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-center text-green-600">+4.1%</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                        <button class="text-primary hover:text-primary/80">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Plumber</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">Skilled</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£23.50</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£188.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£940.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-center text-green-600">+3.7%</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                        <button class="text-primary hover:text-primary/80">Edit</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Labourer</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-500">General</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£15.50</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£124.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-right text-gray-900">£620.00</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-sm text-center text-green-600">+2.5%</td>
+                                    <td class="px-4 py-4 whitespace-nowrap text-right text-sm">
+                                        <button class="text-primary hover:text-primary/80">Edit</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- 分页 -->
+                    <div class="p-4 border-t border-gray-100 flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            Showing 1-5 of 42 trade types
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 text-gray-400 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <i class="fa fa-angle-left"></i>
+                            </button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white">1</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">2</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">3</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">4</button>
+                            <button class="w-8 h-8 flex items-center justify-center rounded-lg border border-gray-200 hover:bg-gray-50">
+                                <i class="fa fa-angle-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 材料成本趋势 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Material Price Trends</h3>
+                        <div class="h-80 bg-gray-50 rounded-lg flex items-center justify-center">
+                            <div class="text-center text-gray-400">
+                                <i class="fa fa-chart-bar text-5xl mb-3"></i>
+                                <p>Material Price Trend Chart</p>
+                                <button class="mt-3 bg-gray-100 hover:bg-gray-200 py-1 px-3 rounded text-sm transition-colors">
+                                    Generate Chart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Price Change Alerts</h3>
+                        <div class="space-y-4">
+                            <div class="border border-yellow-200 bg-yellow-50 rounded-lg p-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="text-yellow-500 mt-1">
+                                        <i class="fa fa-exclamation-triangle text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-yellow-800">Steel Price Increase</h4>
+                                        <p class="text-sm text-yellow-700 mt-1">Reinforcing steel prices increased by 7.2% in Q2 2024 due to global supply chain issues.</p>
+                                        <button class="mt-2 text-sm text-yellow-600 hover:text-yellow-800">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border border-green-200 bg-green-50 rounded-lg p-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="text-green-500 mt-1">
+                                        <i class="fa fa-info-circle text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-green-800">Concrete Price Stabilization</h4>
+                                        <p class="text-sm text-green-700 mt-1">Ready-mix concrete prices have stabilized after 3 consecutive quarters of increases.</p>
+                                        <button class="mt-2 text-sm text-green-600 hover:text-green-800">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border border-red-200 bg-red-50 rounded-lg p-4">
+                                <div class="flex items-start gap-3">
+                                    <div class="text-red-500 mt-1">
+                                        <i class="fa fa-warning text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium text-red-800">Timber Supply Shortage</h4>
+                                        <p class="text-sm text-red-700 mt-1">Softwood timber prices increased by 12.5% due to supply shortages from European suppliers.</p>
+                                        <button class="mt-2 text-sm text-red-600 hover:text-red-800">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 专业工具集 -->
+            <section id="tools" class="content-section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Professional Tools</h2>
+                    <p class="text-gray-600">Access specialized calculators and resources for architectural practice</p>
+                </div>
+
+                <!-- 工具卡片网格 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- 工具卡片1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center">
+                            <i class="fa fa-calculator text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">U-Value Calculator</h3>
+                            <p class="text-gray-600 text-sm mb-4">Calculate thermal transmittance values for building elements to comply with Part L regulations</p>
+                            <button class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                                Launch Tool
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 工具卡片2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gradient-to-r from-green-500 to-green-600 flex items-center justify-center">
+                            <i class="fa fa-area-chart text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Area & Volume Calculator</h3>
+                            <p class="text-gray-600 text-sm mb-4">Calculate floor areas, volumes, and other key measurements for planning applications</p>
+                            <button class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                                Launch Tool
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 工具卡片3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center">
+                            <i class="fa fa-fire text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Fire Safety Calculator</h3>
+                            <p class="text-gray-600 text-sm mb-4">Determine fire safety requirements including compartment sizes and escape route dimensions</p>
+                            <button class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                                Launch Tool
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 工具卡片4 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gradient-to-r from-amber-500 to-amber-600 flex items-center justify-center">
+                            <i class="fa fa-balance-scale text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Structural Calculator</h3>
+                            <p class="text-gray-600 text-sm mb-4">Basic structural calculations for common building elements and load-bearing capacities</p>
+                            <button class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                                Launch Tool
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 工具卡片5 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gradient-to-r from-red-500 to-red-600 flex items-center justify-center">
+                            <i class="fa fa-money text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Cost Estimator</h3>
+                            <p class="text-gray-600 text-sm mb-4">Generate approximate cost estimates based on project specifications and current market rates</p>
+                            <button class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                                Launch Tool
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 工具卡片6 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gradient-to-r from-indigo-500 to-indigo-600 flex items-center justify-center">
+                            <i class="fa fa-file-text-o text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Specification Generator</h3>
+                            <p class="text-gray-600 text-sm mb-4">Generate detailed building specifications compliant with current UK standards and regulations</p>
+                            <button class="w-full bg-primary text-white py-2 px-4 rounded-lg hover:bg-primary/90 transition-colors">
+                                Launch Tool
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 工具设置 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-4 border-b border-gray-100">
+                        <h3 class="font-semibold text-gray-800">Tool Settings</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Default Region</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option selected>London</option>
+                                    <option>South East</option>
+                                    <option>South West</option>
+                                    <option>Midlands</option>
+                                    <option>North</option>
+                                    <option>Scotland</option>
+                                    <option>Wales</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Price Source</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option selected>BCIS (Building Cost Information Service)</option>
+                                    <option>RICS Building Cost Data</option>
+                                    <option>Laing O'Rourke Price Book</option>
+                                    <option>Kier National Rates</option>
+                                    <option>Custom Rates</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Output Format</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option selected>PDF Document</option>
+                                    <option>Excel Spreadsheet</option>
+                                    <option>Word Document</option>
+                                    <option>CSV File</option>
+                                    <option>JSON Data</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Currency</label>
+                                <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                    <option selected>GBP (£)</option>
+                                    <option>EUR (€)</option>
+                                    <option>USD ($)</option>
+                                    <option>Custom</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-6">
+                            <h4 class="font-medium text-gray-800 mb-3">Calculation Preferences</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="include_vat" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="include_vat" class="ml-2 block text-sm text-gray-700">Include VAT in calculations (20%)</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="include_cont" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="include_cont" class="ml-2 block text-sm text-gray-700">Include contingency (10%)</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="round_values" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="round_values" class="ml-2 block text-sm text-gray-700">Round monetary values to nearest £</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="save_history" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                    <label for="save_history" class="ml-2 block text-sm text-gray-700">Save calculation history</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-end">
+                            <button class="bg-gray-100 hover:bg-gray-200 py-2 px-6 rounded-lg mr-3 transition-colors">Reset to Defaults</button>
+                            <button class="bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition-colors">Save Preferences</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 系统设置 -->
+            <section id="settings" class="content-section">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">System Settings</h2>
+                    <p class="text-gray-600">Configure platform preferences and account settings</p>
+                </div>
+
+                <!-- 设置选项卡 -->
+                <div class="border-b border-gray-200 mb-6">
+                    <nav class="-mb-px flex flex-wrap gap-4">
+                        <button class="border-b-2 border-primary text-primary py-4 px-1 font-medium text-sm">
+                            General Settings
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            User Management
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Security
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Notifications
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Integrations
+                        </button>
+                        <button class="border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 py-4 px-1 font-medium text-sm">
+                            Advanced
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- 通用设置 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">Platform Preferences</h3>
+                                
+                                <div class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Language</label>
+                                        <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                            <option selected>English (UK)</option>
+                                            <option>English (US)</option>
+                                            <option>French</option>
+                                            <option>German</option>
+                                            <option>Spanish</option>
+                                            <option>Chinese (Simplified)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Time Zone</label>
+                                        <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                            <option selected>(GMT) London</option>
+                                            <option>(GMT+1) Paris, Berlin</option>
+                                            <option>(GMT-5) New York</option>
+                                            <option>(GMT+8) Beijing, Singapore</option>
+                                            <option>Custom</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Date Format</label>
+                                        <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                            <option selected>DD/MM/YYYY (UK Standard)</option>
+                                            <option>MM/DD/YYYY (US Standard)</option>
+                                            <option>YYYY-MM-DD (ISO)</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Theme</label>
+                                        <div class="flex gap-4">
+                                            <div class="flex items-center">
+                                                <input type="radio" id="theme-light" name="theme" class="h-4 w-4 text-primary focus:ring-primary border-gray-300" checked>
+                                                <label for="theme-light" class="ml-2 block text-sm text-gray-700">Light</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="radio" id="theme-dark" name="theme" class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                                <label for="theme-dark" class="ml-2 block text-sm text-gray-700">Dark</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="radio" id="theme-auto" name="theme" class="h-4 w-4 text-primary focus:ring-primary border-gray-300">
+                                                <label for="theme-auto" class="ml-2 block text-sm text-gray-700">Auto</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-4">System Configuration</h3>
+                                
+                                <div class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Default Project Template</label>
+                                        <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                            <option selected>Residential Project (UK)</option>
+                                            <option>Commercial Project (UK)</option>
+                                            <option>Industrial Project (UK)</option>
+                                            <option>Custom Template</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Auto-save Interval</label>
+                                        <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                            <option>1 Minute</option>
+                                            <option selected>5 Minutes</option>
+                                            <option>10 Minutes</option>
+                                            <option>30 Minutes</option>
+                                            <option>Disabled</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Data Backup</label>
+                                        <div class="space-y-3">
+                                            <div class="flex items-center">
+                                                <input type="checkbox" id="backup-auto" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                                <label for="backup-auto" class="ml-2 block text-sm text-gray-700">Enable automatic daily backups</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="checkbox" id="backup-cloud" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                                                <label for="backup-cloud" class="ml-2 block text-sm text-gray-700">Backup to cloud storage</label>
+                                            </div>
+                                            <div class="flex items-center">
+                                                <input type="checkbox" id="backup-local" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                                <label for="backup-local" class="ml-2 block text-sm text-gray-700">Backup to local server</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Session Timeout</label>
+                                        <select class="w-full border border-gray-200 rounded-lg py-2 px-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary/50">
+                                            <option>15 Minutes</option>
+                                            <option selected>30 Minutes</option>
+                                            <option>1 Hour</option>
+                                            <option>2 Hours</option>
+                                            <option>8 Hours</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 flex justify-end">
+                            <button class="bg-gray-100 hover:bg-gray-200 py-2 px-6 rounded-lg mr-3 transition-colors">Reset All</button>
+                            <button class="bg-primary text-white py-2 px-6 rounded-lg hover:bg-primary/90 transition-colors">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 存储信息 -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Storage Usage</h3>
+                        
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-gray-700">Total Storage Used</span>
+                                <span class="text-sm font-medium text-gray-900">18.7 GB of 50 GB (37%)</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-primary h-2.5 rounded-full" style="width: 37%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm text-gray-500">Documents</span>
+                                    <span class="text-sm font-medium text-gray-900">8.2 GB</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 44%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm text-gray-500">CAD Files</span>
+                                    <span class="text-sm font-medium text-gray-900">7.5 GB</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-purple-500 h-2 rounded-full" style="width: 40%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm text-gray-500">Database Backups</span>
+                                    <span class="text-sm font-medium text-gray-900">3.0 GB</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 16%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex justify-end">
+                            <button class="bg-gray-100 hover:bg-gray-200 py-2 px-4 rounded-lg transition-colors flex items-center gap-2">
+                                <i class="fa fa-cloud-upload"></i>
+                                <span>Upgrade Storage</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 侧边栏切换逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置默认激活项
+            const defaultActiveItem = document.querySelector('.sidebar-item[data-target="dashboard"]');
+            if (defaultActiveItem) {
+                defaultActiveItem.classList.add('active');
+            }
+            
+            // 侧边栏点击事件
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // 移除所有激活状态
+                    sidebarItems.forEach(i => i.classList.remove('active'));
+                    // 添加当前激活状态
+                    this.classList.add('active');
+                    
+                    // 获取目标内容区域
+                    const target = this.getAttribute('data-target');
+                    // 隐藏所有内容区域
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    // 显示目标内容区域
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+            
+            // 设置Tailwind自定义颜色
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            primary: '#2E86AB',
+                            secondary: '#A23B72',
+                            accent: '#F18F01',
+                            danger: '#C73E1D'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
